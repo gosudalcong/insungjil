@@ -1,0 +1,17 @@
+name: rename
+on: [push]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test -f "index (4).html" || exit 0
+          echo "2531e564dcc62ca8eca8feb6c3c3a8929aa4fc3193e67c15abbc4af5c41b027f  index (4).html" | sha256sum -c -
+          git mv "index (4).html" index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rename to index.html"
+          git push
